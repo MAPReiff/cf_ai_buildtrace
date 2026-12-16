@@ -1,0 +1,24 @@
+{
+  "name": "buildtrace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "dry-run": "wrangler deploy --dry-run",
+    "test:local": "node scripts/smoke-local.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261210.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "wrangler": "4.174.0"
+  }
+}

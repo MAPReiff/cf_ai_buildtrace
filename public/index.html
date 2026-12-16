@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildTrace — CI Log Troubleshooting Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#log-input">Skip to log editor</a>
+
+  <div class="app-shell">
+    <header class="console-header">
+      <div class="brand">
+        <svg
+          class="pipeline-mark"
+          width="36"
+          height="28"
+          viewBox="0 0 36 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect x="0.75" y="0.75" width="34.5" height="26.5" rx="6.25" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9.5 14H15.5M20.5 14H24.5M18 11.5V7.5H24.5" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="14" r="2.75" fill="#22C55E"/>
+          <circle cx="18" cy="14" r="2.75" fill="#F59E0B"/>
+          <circle cx="27.5" cy="14" r="2.75" fill="#EF4444"/>
+          <circle cx="27.5" cy="7.5" r="2.25" fill="#38BDF8"/>
+          <path d="M7.5 21H28.5" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M7.5 21H21.5" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>BuildTrace</h1>
+          <p class="brand-subtitle">CI Log Troubleshooting Console</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="session-status" class="status-pill" aria-live="polite">Ready</span>
+        <button id="clear-btn" type="button" class="btn btn-secondary">Clear session</button>
+      </div>
+    </header>
+
+    <aside class="security-notice" role="note" aria-label="Confidential logs and secrets notice">
+      <span class="notice-badge" aria-hidden="true">Privacy</span>
+      <p>
+        <strong>Do not paste confidential logs or secrets.</strong>
+        Redact API keys, access tokens, passwords, private URLs, and customer credentials before sending.
+      </p>
+    </aside>
+
+    <main class="console-main">
+      <section class="conversation-panel" aria-label="Diagnostic conversation">
+        <div class="panel-header">
+          <h2 class="panel-title">Diagnostic Thread</h2>
+          <span id="message-count" class="panel-meta">0 messages</span>
+        </div>
+
+        <div
+          id="conversation-log"
+          class="conversation-log"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <div id="empty-state" class="empty-state">
+            <p class="empty-title">No CI logs analyzed yet</p>
+            <p class="empty-body">
+              Load a sample failure below or paste a failing build log into the dark editor to start diagnosing root causes and fixes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="composer-panel" aria-label="CI log input and samples">
+        <div class="samples-bar" role="region" aria-label="Sample CI failures">
+          <span class="samples-label">Sample failures:</span>
+          <div id="samples-list" class="samples-list"></div>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+          <p id="error-message" class="error-message"></p>
+          <button id="error-dismiss" type="button" class="error-dismiss" aria-label="Dismiss error">Dismiss</button>
+        </div>
+
+        <form id="chat-form" class="log-form" aria-label="CI log composer">
+          <div class="editor-chrome">
+            <div class="editor-topbar">
+              <label for="log-input" class="editor-label">CI Log / Follow-up Prompt</label>
+              <span id="editor-meta" class="editor-meta">0 lines · 0 chars</span>
+            </div>
+            <textarea
+              id="log-input"
+              name="message"
+              class="log-editor"
+              rows="7"
+              spellcheck="false"
+              placeholder="Paste a failing CI log snippet or ask a follow-up question…"
+              aria-describedby="editor-hint"
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <p id="editor-hint" class="editor-hint">
+              Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (or <kbd>Cmd</kbd>+<kbd>Enter</kbd>) to analyze.
+            </p>
+            <div class="form-buttons">
+              <button id="send-btn" type="submit" class="btn btn-primary">Analyze log</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
