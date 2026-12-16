@@ -1,5 +1,7 @@
 # BuildTrace
 
+**[Try the live demo](https://buildtrace.mapr323.workers.dev/)** · Click a sample failure, then **Analyze log**. No sign-in required.
+
 Paste a short, sanitized CI failure into BuildTrace. It asks a model for a line of evidence, a likely cause, a minimal fix and a way to verify it. Ask a follow-up in the same browser session to keep the relevant context. The application has no shell, repository access or CI credentials.
 
 ## Quickstart with local inference
